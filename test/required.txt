@@ -1,0 +1,103 @@
+the cases in scope are the 37 that were derived independently
+every case has one scenario
+UI-01
+UI-02
+UI-03
+UI-09
+UI-04
+UI-05
+UI-08
+UI-10
+UI-11
+UI-12
+UI-13
+UI-14
+UI-15
+UI-16
+UI-32
+UI-33
+UI-17
+UI-18
+UI-94
+UI-19
+UI-20
+UI-21
+UI-22
+UI-23
+UI-24
+UI-25
+UI-26
+UI-27
+UI-28
+UI-29
+UI-30
+UI-31
+UI-110
+UI-111
+UI-65
+UI-66
+UI-67
+every wrong implementation of a layout check is built here
+UI-NC-01 still passes another case
+UI-NC-01 fails UI-01
+UI-NC-01 fails UI-02
+UI-NC-01 fails UI-04
+UI-NC-01 fails UI-09
+UI-NC-02 still passes another case
+UI-NC-02 fails UI-08
+UI-NC-02 fails UI-31
+UI-NC-02 fails UI-03
+UI-NC-02 fails UI-110
+UI-NC-03 still passes another case
+UI-NC-03 fails UI-04
+UI-NC-04 still passes another case
+UI-NC-04 fails UI-01
+UI-NC-05 still passes another case
+UI-NC-05 fails UI-19
+UI-NC-06 still passes another case
+UI-NC-06 fails UI-01
+UI-NC-06 fails UI-21
+UI-NC-07 still passes another case
+UI-NC-07 fails UI-26
+UI-NC-08 still passes another case
+UI-NC-08 fails UI-22
+UI-NC-09 still passes another case
+UI-NC-09 fails UI-28
+UI-NC-10 still passes another case
+UI-NC-10 fails UI-29
+UI-NC-10 fails UI-30
+UI-NC-11 still passes another case
+UI-NC-11 fails UI-03
+UI-NC-12 still passes another case
+UI-NC-12 fails UI-09
+an accepted layout is new, exact and cannot be changed (UI-R001, R121)
+the version is compared exactly, and an exponent is not expanded (UI-R100)
+unreadable text is refused before anything else (UI-R117, R119)
+unusual but readable text is read (UI-R117, R118)
+a repeated name is refused at its own level (UI-R015, R119, R120)
+the first problem in order decides, and nothing of the input is repeated (UI-R002 to R013)
+names are not normalized (UI-R014)
+the required rule is called late, in order, once each, and must answer true or false (UI-R011, R101)
+a mistake in the host’s call throws before the text is read (UI-R122)
+a catalog is copied, cannot be changed, and must be complete (UI-R104 to R106, R122)
+a section the catalog does not list is the host’s mistake (UI-R123)
+a figure is returned as supplied, new and unchangeable (UI-R109, R115, R121)
+a unit must match exactly (UI-R108)
+the shape is exact at every level (UI-R111, R115)
+an absent state fits every binding (UI-R110)
+an unknown state is decided before anything else is looked at (UI-R112)
+withheld keeps its label and reason and nothing else (UI-R125)
+ordinary data from another window is accepted (UI-R124)
+whatever a catalog throws while it is read, the host gets a SetupError with the place and nothing else (UI-R122, R124)
+whatever a section or a figure throws while it is read, the answer is the documented one (UI-R123, R124)
+One proposal gives the same screen in every host
+A proposal with one invented section is refused whole
+A day without a file is not a zero
+A figure in another unit is not shown
+The application receives what both checks answered
+A figure that may be out of date says so
+A section that fails leaves the others standing
+A visible button is not permission
+every scenario of the demo has a test
+every link in the readme leads to a file of the package
+the quickstart does what its comments say

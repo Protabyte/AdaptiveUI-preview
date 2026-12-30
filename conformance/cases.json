@@ -1,0 +1,1604 @@
+{
+  "library": "Protabyte.AdaptiveUI",
+  "contractVersion": "0.2-draft",
+  "status": "proposed, not independently reviewed",
+  "compareRules": {
+    "exact": "The result equals expected, with no other members.",
+    "contains": "Every member of expected holds for what is observed; null means it is not shown."
+  },
+  "operations": {
+    "check": "Validate a layout.",
+    "show-quantity": "Show a quantity in a binding with a declared unit."
+  },
+  "catalogs": {
+    "inventory": {
+      "metric": [
+        "stock-on-hand",
+        "reorder-point",
+        "café-stock"
+      ],
+      "table": [
+        "stock-movements"
+      ],
+      "chart": [
+        "stock-trend"
+      ],
+      "note": [
+        "supplier-note"
+      ],
+      "evidence": [
+        "count-records"
+      ],
+      "draft": [
+        "draft-count"
+      ]
+    },
+    "membership": {
+      "metric": [
+        "active-members",
+        "renewal-rate"
+      ],
+      "chart": [
+        "renewal-trend"
+      ],
+      "table": [
+        "renewals-due"
+      ],
+      "question": [
+        "follow-up"
+      ],
+      "evidence": [
+        "import-records"
+      ]
+    },
+    "todo": {
+      "list": [
+        "open-tasks"
+      ],
+      "metric": [
+        "completion-rate"
+      ],
+      "recommendation": [
+        "next-priority"
+      ],
+      "history": [
+        "task-events"
+      ],
+      "evidence": [
+        "task-sources"
+      ]
+    },
+    "shared-binding": {
+      "chart": [
+        "stock-trend"
+      ],
+      "table": [
+        "stock-trend"
+      ]
+    },
+    "wide": {
+      "metric": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "evidence": [
+        "count-records"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "UI-01",
+      "title": "An unknown component is refused with its position",
+      "requirements": [
+        "UI-R007",
+        "UI-R012",
+        "UI-R013"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            },
+            {
+              "component": "script",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-component",
+        "index": 1
+      },
+      "compare": "exact",
+      "derivation": "Section 1 names a component the catalog lacks (R007). The result holds only reason and index, so the value is not echoed (R012). The valid first section is not kept (R013)."
+    },
+    {
+      "id": "UI-02",
+      "title": "The same binding twice is refused",
+      "requirements": [
+        "UI-R009"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            },
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "repeated-binding",
+        "index": 1
+      },
+      "compare": "exact",
+      "derivation": "R009: the second occurrence is at position 1."
+    },
+    {
+      "id": "UI-03",
+      "title": "Twelve sections are accepted",
+      "requirements": [
+        "UI-R005",
+        "UI-R001"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "wide",
+        "required": {
+          "anyComponent": [
+            "metric"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "m01"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": true,
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "m01"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            }
+          ]
+        }
+      },
+      "compare": "exact",
+      "derivation": "R005: 12 is inside the limit."
+    },
+    {
+      "id": "UI-09",
+      "title": "Thirteen sections are refused",
+      "requirements": [
+        "UI-R005"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "wide",
+        "required": {
+          "anyComponent": [
+            "metric"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "m01"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            },
+            {
+              "component": "metric",
+              "binding": "m13"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "too-many-sections"
+      },
+      "compare": "exact",
+      "derivation": "R005: 13 is over the limit."
+    },
+    {
+      "id": "UI-04",
+      "title": "A newer version is reported before anything else",
+      "requirements": [
+        "UI-R002"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 2,
+          "groups": []
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unsupported-version"
+      },
+      "compare": "exact",
+      "derivation": "R002: the version is read before other members, which a later version may define differently."
+    },
+    {
+      "id": "UI-05",
+      "title": "A layout without a required section is refused",
+      "requirements": [
+        "UI-R011"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            },
+            {
+              "component": "evidence",
+              "binding": "count-records"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "required-section-missing"
+      },
+      "compare": "exact",
+      "derivation": "R011: a note and evidence satisfy no required component."
+    },
+    {
+      "id": "UI-08",
+      "title": "Supplied order is kept, and every language must give this answer",
+      "requirements": [
+        "UI-R001",
+        "UI-R011"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "chart",
+              "binding": "stock-trend"
+            },
+            {
+              "component": "evidence",
+              "binding": "count-records"
+            },
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": true,
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "chart",
+              "binding": "stock-trend"
+            },
+            {
+              "component": "evidence",
+              "binding": "count-records"
+            },
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            }
+          ]
+        }
+      },
+      "compare": "exact",
+      "derivation": "R001: order and pairs are returned as supplied. The same expected value applies to each declared language."
+    },
+    {
+      "id": "UI-10",
+      "title": "An empty layout is refused",
+      "requirements": [
+        "UI-R005"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": []
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "no-sections"
+      },
+      "compare": "exact",
+      "derivation": "R005."
+    },
+    {
+      "id": "UI-11",
+      "title": "Text in place of a layout is refused",
+      "requirements": [
+        "UI-R002"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": "version 1"
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R002: not an object."
+    },
+    {
+      "id": "UI-12",
+      "title": "A layout without a version is refused",
+      "requirements": [
+        "UI-R002"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R002: no version member."
+    },
+    {
+      "id": "UI-13",
+      "title": "An extra member on a version 1 layout is refused",
+      "requirements": [
+        "UI-R004"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ],
+          "heading": "Stock"
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R004: exactly version and sections."
+    },
+    {
+      "id": "UI-14",
+      "title": "Sections that are not a list are refused",
+      "requirements": [
+        "UI-R004"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": {
+            "0": {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          }
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R004."
+    },
+    {
+      "id": "UI-15",
+      "title": "A version written as text is another version",
+      "requirements": [
+        "UI-R002",
+        "UI-R003"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": "1",
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unsupported-version"
+      },
+      "compare": "exact",
+      "derivation": "R002 and R003: only the JSON number one is version 1. A string is not a number."
+    },
+    {
+      "id": "UI-16",
+      "title": "Version written 1.0 means 1",
+      "requirements": [
+        "UI-R003"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layoutText": "{\"version\":1.0,\"sections\":[{\"component\":\"metric\",\"binding\":\"stock-on-hand\"}]}"
+      },
+      "expected": {
+        "accepted": true,
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "compare": "exact",
+      "derivation": "R003: numbers are compared by value."
+    },
+    {
+      "id": "UI-32",
+      "title": "Version 0 is unsupported",
+      "requirements": [
+        "UI-R002"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 0,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unsupported-version"
+      },
+      "compare": "exact",
+      "derivation": "R002."
+    },
+    {
+      "id": "UI-33",
+      "title": "A list in place of a layout is refused",
+      "requirements": [
+        "UI-R002"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": [
+          {
+            "component": "metric",
+            "binding": "stock-on-hand"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R002: not an object."
+    },
+    {
+      "id": "UI-17",
+      "title": "A section that is not an object is refused",
+      "requirements": [
+        "UI-R006"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            },
+            null
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-section",
+        "index": 1
+      },
+      "compare": "exact",
+      "derivation": "R006."
+    },
+    {
+      "id": "UI-18",
+      "title": "A section carrying a value is refused",
+      "requirements": [
+        "UI-R006",
+        "UI-R090"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand",
+              "amount": "1200"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-section",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R006: exactly component and binding, so a layout cannot smuggle a figure."
+    },
+    {
+      "id": "UI-94",
+      "title": "A section carrying an action is refused",
+      "requirements": [
+        "UI-R090",
+        "UI-R006"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand",
+              "action": "delete"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-section",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R090 follows from R006: there is no member an action could use."
+    },
+    {
+      "id": "UI-19",
+      "title": "An inherited object name is not a component",
+      "requirements": [
+        "UI-R007"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "toString",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-component",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R007: only the catalog's own names."
+    },
+    {
+      "id": "UI-20",
+      "title": "A prototype name is not a component",
+      "requirements": [
+        "UI-R007"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "__proto__",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-component",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R007."
+    },
+    {
+      "id": "UI-21",
+      "title": "A binding under the wrong component is refused",
+      "requirements": [
+        "UI-R008"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-trend"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-binding",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R008: stock-trend is listed under chart only."
+    },
+    {
+      "id": "UI-22",
+      "title": "Component names are case-sensitive",
+      "requirements": [
+        "UI-R014",
+        "UI-R007"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "Metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-component",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R014."
+    },
+    {
+      "id": "UI-23",
+      "title": "Names are not Unicode-normalized",
+      "requirements": [
+        "UI-R014",
+        "UI-R008"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "café-stock"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-binding",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R014: the catalog holds the precomposed form (U+00E9); the layout holds e followed by U+0301."
+    },
+    {
+      "id": "UI-24",
+      "title": "The first faulty section decides the answer",
+      "requirements": [
+        "UI-R010"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "nope"
+            },
+            {
+              "component": "script",
+              "binding": "nope"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-binding",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R010: section 0 is checked first."
+    },
+    {
+      "id": "UI-25",
+      "title": "A binding cannot repeat under another component",
+      "requirements": [
+        "UI-R009"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "shared-binding",
+        "required": {
+          "anyComponent": [
+            "chart",
+            "table"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "chart",
+              "binding": "stock-trend"
+            },
+            {
+              "component": "table",
+              "binding": "stock-trend"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "repeated-binding",
+        "index": 1
+      },
+      "compare": "exact",
+      "derivation": "R009: bindings are unique across the layout."
+    },
+    {
+      "id": "UI-26",
+      "title": "The required rule is judged only after every section passes",
+      "requirements": [
+        "UI-R011",
+        "UI-R010"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            },
+            {
+              "component": "script",
+              "binding": "x"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-component",
+        "index": 1
+      },
+      "compare": "exact",
+      "derivation": "R010 before R011: the unknown section is reported, not the missing requirement."
+    },
+    {
+      "id": "UI-27",
+      "title": "The size limit is judged before any section",
+      "requirements": [
+        "UI-R005",
+        "UI-R010"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "wide",
+        "required": {
+          "anyComponent": [
+            "metric"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "nope",
+              "binding": "nope"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            },
+            {
+              "component": "metric",
+              "binding": "m13"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "too-many-sections"
+      },
+      "compare": "exact",
+      "derivation": "R005: the count is decided before sections are read."
+    },
+    {
+      "id": "UI-28",
+      "title": "Member names must be written exactly",
+      "requirements": [
+        "UI-R004",
+        "UI-R002",
+        "UI-R014"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "Version": 1,
+          "Sections": [
+            {
+              "Component": "metric",
+              "Binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R002: there is no member named version (R014 names are exact)."
+    },
+    {
+      "id": "UI-29",
+      "title": "A repeated member in the layout text is refused",
+      "requirements": [
+        "UI-R015"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layoutText": "{\"version\":1,\"sections\":[],\"sections\":[{\"component\":\"metric\",\"binding\":\"stock-on-hand\"}]}"
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-layout"
+      },
+      "compare": "exact",
+      "derivation": "R015: two members named sections; neither may silently win."
+    },
+    {
+      "id": "UI-30",
+      "title": "A repeated member in a section is refused",
+      "requirements": [
+        "UI-R015"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layoutText": "{\"version\":1,\"sections\":[{\"component\":\"script\",\"component\":\"metric\",\"binding\":\"stock-on-hand\"}]}"
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "malformed-section",
+        "index": 0
+      },
+      "compare": "exact",
+      "derivation": "R015."
+    },
+    {
+      "id": "UI-31",
+      "title": "One required section is enough",
+      "requirements": [
+        "UI-R011",
+        "UI-R005"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": true,
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      },
+      "compare": "exact",
+      "derivation": "R005 and R011 both met."
+    },
+    {
+      "id": "UI-110",
+      "title": "A to-do workspace is accepted",
+      "requirements": [
+        "UI-R001",
+        "UI-R011"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "todo",
+        "required": {
+          "anyComponent": [
+            "list"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "list",
+              "binding": "open-tasks"
+            },
+            {
+              "component": "recommendation",
+              "binding": "next-priority"
+            },
+            {
+              "component": "metric",
+              "binding": "completion-rate"
+            },
+            {
+              "component": "history",
+              "binding": "task-events"
+            },
+            {
+              "component": "evidence",
+              "binding": "task-sources"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": true,
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "list",
+              "binding": "open-tasks"
+            },
+            {
+              "component": "recommendation",
+              "binding": "next-priority"
+            },
+            {
+              "component": "metric",
+              "binding": "completion-rate"
+            },
+            {
+              "component": "history",
+              "binding": "task-events"
+            },
+            {
+              "component": "evidence",
+              "binding": "task-sources"
+            }
+          ]
+        }
+      },
+      "compare": "exact",
+      "derivation": "All pairs are listed and the task list is required and present."
+    },
+    {
+      "id": "UI-111",
+      "title": "A membership workspace is accepted",
+      "requirements": [
+        "UI-R001",
+        "UI-R011"
+      ],
+      "input": {
+        "operation": "check",
+        "catalog": "membership",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "chart",
+            "table"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "renewal-rate"
+            },
+            {
+              "component": "chart",
+              "binding": "renewal-trend"
+            },
+            {
+              "component": "table",
+              "binding": "renewals-due"
+            },
+            {
+              "component": "evidence",
+              "binding": "import-records"
+            },
+            {
+              "component": "question",
+              "binding": "follow-up"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": true,
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "renewal-rate"
+            },
+            {
+              "component": "chart",
+              "binding": "renewal-trend"
+            },
+            {
+              "component": "table",
+              "binding": "renewals-due"
+            },
+            {
+              "component": "evidence",
+              "binding": "import-records"
+            },
+            {
+              "component": "question",
+              "binding": "follow-up"
+            }
+          ]
+        }
+      },
+      "compare": "exact",
+      "derivation": "All pairs are listed and required components are present."
+    },
+    {
+      "id": "UI-65",
+      "title": "A percentage-point result cannot fill a percent binding",
+      "requirements": [
+        "UI-R060",
+        "UI-R061"
+      ],
+      "input": {
+        "operation": "show-quantity",
+        "declaredUnit": "percent",
+        "quantity": {
+          "amount": "2",
+          "unit": "percentage-point"
+        }
+      },
+      "expected": {
+        "refused": "unit-mismatch",
+        "stateWords": "Unavailable",
+        "figureText": null
+      },
+      "compare": "contains",
+      "derivation": "R060: units must be equal; percent and percentage-point differ (R061)."
+    },
+    {
+      "id": "UI-66",
+      "title": "A quantity keeps its digits and unit",
+      "requirements": [
+        "UI-R061"
+      ],
+      "input": {
+        "operation": "show-quantity",
+        "declaredUnit": "percent",
+        "quantity": {
+          "amount": "6.50",
+          "unit": "percent"
+        }
+      },
+      "expected": {
+        "amountText": "6.50",
+        "unit": "percent"
+      },
+      "compare": "contains",
+      "derivation": "R061: trailing zero kept."
+    },
+    {
+      "id": "UI-67",
+      "title": "A ratio is not rescaled into a percent",
+      "requirements": [
+        "UI-R060"
+      ],
+      "input": {
+        "operation": "show-quantity",
+        "declaredUnit": "percent",
+        "quantity": {
+          "amount": "0.06",
+          "unit": "ratio"
+        }
+      },
+      "expected": {
+        "refused": "unit-mismatch",
+        "figureText": null
+      },
+      "compare": "contains",
+      "derivation": "R060: the library converts nothing."
+    }
+  ]
+}

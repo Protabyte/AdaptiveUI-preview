@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order desk: AdaptiveUI demo</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--soft:#666;--line:#e7e7e7;--edge:#c2c2c2;--accent:#257de0;--good:#006c10;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#303030;--edge:#474747;--accent:#338ced;--good:#53c556;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{padding:24px 24px 0;max-width:1240px;margin:auto}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:var(--soft);max-width:70ch}
+main{max-width:1240px;margin:auto;padding:20px 24px 40px;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.side h2{font-size:13px;color:var(--soft);font-weight:600;margin:18px 0 8px}.side h2:first-child{margin-top:0}
+.pick{display:grid;gap:6px}button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--edge);border-radius:8px;background:var(--card);cursor:pointer;text-align:left}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{width:100%;height:230px;padding:10px;border:1px solid var(--edge);border-radius:8px;background:var(--card);font:12.5px/1.45 ui-monospace,monospace;resize:vertical}
+.side label{display:flex;gap:10px;align-items:center;min-height:44px}.side input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+#verdict{padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);margin-bottom:12px}#verdict[data-state=refused]{border-left-color:var(--bad)}
+#answer:not(:empty){padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--edge);margin-top:12px}
+order-desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+order-desk section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+order-desk .chart,order-desk .table,order-desk .note,order-desk .timeline{grid-column:1/-1}
+order-desk h2{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 6px}order-desk strong{font-size:25px;line-height:1.2;font-weight:650}order-desk em{display:block;font-style:normal;font-size:14px;font-weight:600}order-desk p{margin:4px 0 0}.metric p,.status p{color:var(--soft);font-size:14px}
+order-desk ul,order-desk ol{margin:0;padding-left:20px}order-desk li+li{margin-top:6px}
+.timeline ol{list-style:none;padding:0}.timeline li span{display:inline-block;width:84px;color:var(--soft)}
+.chart ul{list-style:none;padding:0}.chart li{display:grid;grid-template-columns:40px 1fr;align-items:center;margin:0}.chart li+li{margin-top:6px}.chart li>span{color:var(--soft)}
+.chart li div{display:flex;align-items:center;gap:8px;padding-right:96px;height:24px;border-left:1px solid var(--edge)}.chart i{height:18px;background:var(--accent);border-radius:0 4px 4px 0;flex:none}.chart b{font-weight:500;white-space:nowrap}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;color:var(--soft);font-weight:600}th,td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+order-desk form{margin-top:10px;display:grid;gap:10px;justify-items:start}order-desk label{display:grid;gap:4px}order-desk input{min-height:44px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--page);width:140px}
+details{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 14px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer}summary::before{content:'+';width:20px;font-weight:700}details[open] summary::before{content:'\2212'}h3{font-size:13px;color:var(--soft);margin:4px 0}details p{margin:0 0 6px}pre{margin:0 0 14px;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,monospace}
+</style></head><body>
+<header><h1>Order desk</h1><p>A model may only pick sections from a list. AdaptiveUI checks its proposal, and this page draws what passed. Fictional data and recorded proposals. No model, no network.</p></header>
+<main><div class="side">
+<h2 id="g">Someone asks</h2><div class="pick" id="good" role="group" aria-labelledby="g"></div>
+<h2 id="b">The model gets it wrong</h2><div class="pick" id="bad" role="group" aria-labelledby="b"></div>
+<h2 id="r">The model’s proposal (you can edit it)</h2><textarea id="reply" aria-labelledby="r" spellcheck="false"></textarea>
+<h2>Change the world around it</h2>
+<label><input type="checkbox" id="allowed" checked>This reader may count stock and ask for refunds</label>
+<label><input type="checkbox" id="ratio">The fill rate arrives as a ratio, not a percentage</label></div>
+<div><div id="verdict" role="status"></div><order-desk></order-desk><div id="answer" role="status"></div>
+<details><summary>What your code receives</summary><h3 id="l">checkLayoutText</h3><pre id="layout" role="region" aria-labelledby="l" tabindex="0"></pre><h3 id="f">checkFigure</h3><p id="count"></p><pre id="figures" role="region" aria-labelledby="f" tabindex="0"></pre></details></div></main>
+<script>/*SCRIPT*/</script></body></html>

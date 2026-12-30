@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order desk: AdaptiveUI demo</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--soft:#666;--line:#e7e7e7;--edge:#c2c2c2;--accent:#257de0;--good:#006c10;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#303030;--edge:#474747;--accent:#338ced;--good:#53c556;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{padding:24px 24px 0;max-width:1240px;margin:auto}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:var(--soft);max-width:70ch}
+main{max-width:1240px;margin:auto;padding:20px 24px 40px;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.side h2{font-size:13px;color:var(--soft);font-weight:600;margin:18px 0 8px}.side h2:first-child{margin-top:0}
+.pick{display:grid;gap:6px}button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--edge);border-radius:8px;background:var(--card);cursor:pointer;text-align:left}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{width:100%;height:230px;padding:10px;border:1px solid var(--edge);border-radius:8px;background:var(--card);font:12.5px/1.45 ui-monospace,monospace;resize:vertical}
+.side label{display:flex;gap:10px;align-items:center;min-height:44px}.side input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+#verdict{padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);margin-bottom:12px}#verdict[data-state=refused]{border-left-color:var(--bad)}
+#answer:not(:empty){padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--edge);margin-top:12px}
+order-desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+order-desk section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+order-desk .chart,order-desk .table,order-desk .note,order-desk .timeline{grid-column:1/-1}
+order-desk h2{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 6px}order-desk strong{font-size:25px;line-height:1.2;font-weight:650}order-desk em{display:block;font-style:normal;font-size:14px;font-weight:600}order-desk p{margin:4px 0 0}.metric p,.status p{color:var(--soft);font-size:14px}
+order-desk ul,order-desk ol{margin:0;padding-left:20px}order-desk li+li{margin-top:6px}
+.timeline ol{list-style:none;padding:0}.timeline li span{display:inline-block;width:84px;color:var(--soft)}
+.chart ul{list-style:none;padding:0}.chart li{display:grid;grid-template-columns:40px 1fr;align-items:center;margin:0}.chart li+li{margin-top:6px}.chart li>span{color:var(--soft)}
+.chart li div{display:flex;align-items:center;gap:8px;padding-right:96px;height:24px;border-left:1px solid var(--edge)}.chart i{height:18px;background:var(--accent);border-radius:0 4px 4px 0;flex:none}.chart b{font-weight:500;white-space:nowrap}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;color:var(--soft);font-weight:600}th,td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+order-desk form{margin-top:10px;display:grid;gap:10px;justify-items:start}order-desk label{display:grid;gap:4px}order-desk input{min-height:44px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--page);width:140px}
+details{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 14px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer}summary::before{content:'+';width:20px;font-weight:700}details[open] summary::before{content:'\2212'}h3{font-size:13px;color:var(--soft);margin:4px 0}details p{margin:0 0 6px}pre{margin:0 0 14px;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,monospace}
+</style></head><body>
+<header><h1>Order desk</h1><p>A model may only pick sections from a list. AdaptiveUI checks its proposal, and this page draws what passed. Fictional data and recorded proposals. No model, no network.</p></header>
+<main><div class="side">
+<h2 id="g">Someone asks</h2><div class="pick" id="good" role="group" aria-labelledby="g"></div>
+<h2 id="b">The model gets it wrong</h2><div class="pick" id="bad" role="group" aria-labelledby="b"></div>
+<h2 id="r">The model’s proposal (you can edit it)</h2><textarea id="reply" aria-labelledby="r" spellcheck="false"></textarea>
+<h2>Change the world around it</h2>
+<label><input type="checkbox" id="allowed" checked>This reader may count stock and ask for refunds</label>
+<label><input type="checkbox" id="ratio">The fill rate arrives as a ratio, not a percentage</label></div>
+<div><div id="verdict" role="status"></div><order-desk></order-desk><div id="answer" role="status"></div>
+<details><summary>What your code receives</summary><h3 id="l">checkLayoutText</h3><pre id="layout" role="region" aria-labelledby="l" tabindex="0"></pre><h3 id="f">checkFigure</h3><p id="count"></p><pre id="figures" role="region" aria-labelledby="f" tabindex="0"></pre></details></div></main>
+<script>'use strict';
+const library_errors = (() => {
+/** A mistake in the host's own code or catalog. Never caused by a proposed layout or a figure. */
+class SetupError extends Error {
+    name = 'SetupError';
+}
+return {SetupError};
+})();
+const library_json = (() => {
+const { SetupError } = library_errors;
+const deepest = 64;
+const halfPair = /\p{Surrogate}/u;
+/** The value in the text, or null if the text is unreadable (UI-R116, UI-R117). */
+function readJson(input) {
+    const text = typeof input === 'string' ? input : decode(input);
+    // Before escapes are read: a raw half and an escaped half would otherwise join into a valid pair.
+    if (text === null || halfPair.test(text))
+        return null;
+    try {
+        return parse(text);
+    }
+    catch (error) {
+        if (error === unreadable)
+            return null;
+        throw error;
+    }
+}
+function decode(input) {
+    if (!ArrayBuffer.isView(input) || input[Symbol.toStringTag] !== 'Uint8Array')
+        throw new SetupError('The layout must be text or a Uint8Array.');
+    try {
+        // ignoreBOM keeps a byte order mark in the text, where the parser refuses it.
+        return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(new Uint8Array(input));
+    }
+    catch {
+        return null;
+    }
+}
+const unreadable = new Error('Unreadable text');
+function fail() { throw unreadable; }
+function parse(text) {
+    let at = 0;
+    const space = () => { while (text[at] === ' ' || text[at] === '\t' || text[at] === '\n' || text[at] === '\r')
+        at++; };
+    const digits = () => {
+        const start = at;
+        while (text[at] >= '0' && text[at] <= '9')
+            at++;
+        if (at === start)
+            fail();
+    };
+    function string() {
+        const start = at++;
+        while (text[at] !== '"') {
+            if (at >= text.length)
+                fail();
+            at += text[at] === '\\' ? 2 : 1;
+        }
+        at++;
+        let value;
+        try {
+            value = JSON.parse(text.slice(start, at));
+        }
+        catch {
+            return fail();
+        }
+        return halfPair.test(value) ? fail() : value;
+    }
+    function number() {
+        const start = at;
+        if (text[at] === '-')
+            at++;
+        if (text[at] === '0')
+            at++;
+        else
+            digits();
+        if (text[at] === '.') {
+            at++;
+            digits();
+        }
+        if (text[at] === 'e' || text[at] === 'E') {
+            at++;
+            if (text[at] === '+' || text[at] === '-')
+                at++;
+            digits();
+        }
+        return text.slice(start, at);
+    }
+    function object(level) {
+        const members = new Map();
+        let repeated = false;
+        at++;
+        space();
+        if (text[at] === '}') {
+            at++;
+            return { kind: 'object', members, repeated };
+        }
+        for (;;) {
+            space();
+            if (text[at] !== '"')
+                fail();
+            const name = string();
+            space();
+            if (text[at++] !== ':')
+                fail();
+            if (members.has(name))
+                repeated = true;
+            members.set(name, value(level));
+            space();
+            const next = text[at++];
+            if (next === '}')
+                return { kind: 'object', members, repeated };
+            if (next !== ',')
+                fail();
+        }
+    }
+    function list(level) {
+        const items = [];
+        at++;
+        space();
+        if (text[at] === ']') {
+            at++;
+            return { kind: 'list', items };
+        }
+        for (;;) {
+            items.push(value(level));
+            space();
+            const next = text[at++];
+            if (next === ']')
+                return { kind: 'list', items };
+            if (next !== ',')
+                fail();
+        }
+    }
+    function value(level) {
+        space();
+        const first = text[at];
+        if ((first === '{' || first === '[') && level === deepest)
+            fail();
+        if (first === '{')
+            return object(level + 1);
+        if (first === '[')
+            return list(level + 1);
+        if (first === '"')
+            return { kind: 'text', value: string() };
+        for (const word of ['true', 'false', 'null'])
+            if (text.startsWith(word, at)) {
+                at += word.length;
+                return { kind: 'other' };
+            }
+        return { kind: 'number', written: number() };
+    }
+    const result = value(0);
+    space();
+    return at === text.length ? result : fail();
+}
+/** Whether a JSON number has exactly the value one. Exact, and an exponent is never expanded (UI-R100). */
+function isOne(written) {
+    const [, whole, fraction = '', sign, exponent = '0'] = /^([0-9]+)(?:\.([0-9]+))?(?:[eE]([+-]?)([0-9]+))?$/.exec(written) ?? [];
+    if (whole === undefined)
+        return false; // a minus sign
+    const digits = whole + fraction;
+    const first = digits.search(/[1-9]/);
+    if (digits[first] !== '1' || /[1-9]/.test(digits.slice(first + 1)))
+        return false;
+    // The digit one stands `place` positions left of the units. The exponent must take it back exactly.
+    const place = whole.length - 1 - first;
+    const size = exponent.replace(/^0+/, '') || '0';
+    return size === String(Math.abs(place)) && (place === 0 || (sign === '-') === place > 0);
+}
+return {readJson, isOne};
+})();
+const library_data = (() => {
+// Reads the host's own objects without running their code (UI-R124). Every function throws on anything else;
+// the caller decides whether that is a SetupError or a refused figure.
+const faults = new WeakMap();
+function refuse(why) {
+    const fault = new TypeError(why);
+    faults.set(fault, why);
+    throw fault;
+}
+/** What `refuse` said, or undefined for anything else. Reading the host's object can throw any value, and looking at that value can throw again, so it is only looked up. */
+const whyRefused = (caught) => faults.get(caught);
+function object(value) {
+    if (typeof value !== 'object' || value === null || Array.isArray(value))
+        return refuse('An object is needed here.');
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === null || Object.getPrototypeOf(prototype) === null ? value : refuse('An object of a class is not ordinary data.');
+}
+/** The value of one own member, or undefined if there is none. */
+function member(value, name) {
+    const found = Object.getOwnPropertyDescriptor(value, name);
+    if (!found)
+        return undefined;
+    return typeof name === 'string' && found.enumerable && found.value !== undefined ? found.value : refuse('A member is hidden, an accessor, undefined or a symbol.');
+}
+/** A copy of all own members. The copy has no prototype, so a member can have any name. */
+function members(value, except) {
+    const from = object(value), copy = Object.create(null);
+    for (const name of Reflect.ownKeys(from))
+        if (name !== except)
+            copy[name] = member(from, name);
+    return copy;
+}
+function list(value) {
+    if (!Array.isArray(value))
+        return refuse('A list is needed here.');
+    const count = Reflect.ownKeys(value).length - 1; // all but `length`
+    if (value.length !== count)
+        refuse('A list has a gap or a member of its own.');
+    return Array.from({ length: count }, (_, index) => {
+        const item = member(value, String(index));
+        return item === undefined ? refuse('A list has a gap or a member of its own.') : item;
+    });
+}
+/** The same members, if there are no others. One that is missing fails where its value is read. */
+function only(from, ...names) {
+    return Object.keys(from).every(name => names.includes(name)) ? from : refuse('A member is not allowed here.');
+}
+/** Text with at least one character that is not white space. */
+function text(value) {
+    return typeof value === 'string' && /\P{White_Space}/u.test(value) ? value : refuse('Text that is not blank is needed here.');
+}
+return {refuse, whyRefused, object, member, members, list, only, text};
+})();
+const library_catalog = (() => {
+const { members, only, refuse, text, whyRefused } = library_data;
+const { SetupError } = library_errors;
+const made = new WeakMap();
+const unreadable = 'It could not be read.';
+/** Checks the host's catalog and keeps a copy that nothing can change. Throws `SetupError`. */
+function readCatalog(value) {
+    try {
+        const { version, revision, components } = only(members(value), 'version', 'revision', 'components');
+        if (version !== 1)
+            refuse('The version must be the number 1.');
+        const catalog = Object.freeze({ version, revision: at('revision', () => name(revision)), components: at('components', () => readComponents(components)) });
+        made.set(catalog, catalog.components);
+        return catalog;
+    }
+    catch (caught) {
+        throw new SetupError(`The catalog is not valid. ${whyRefused(caught) ?? unreadable}`);
+    }
+}
+function readComponents(value) {
+    const units = new Map();
+    return entries(value, bindings => entries(bindings, (binding, bindingName) => {
+        const { unit } = only(members(binding), 'unit');
+        const read = unit === undefined ? {} : { unit: name(unit) };
+        if (units.has(bindingName) && units.get(bindingName) !== read.unit)
+            refuse('A binding has two different units.');
+        units.set(bindingName, read.unit);
+        return Object.freeze(read);
+    }));
+}
+function entries(value, read) {
+    const from = members(value), copy = Object.create(null);
+    for (const key of Object.keys(from))
+        copy[name(key)] = at(key, () => read(from[key], key));
+    if (Object.keys(copy).length === 0)
+        refuse('At least one component, and one binding for each, is needed.');
+    return Object.freeze(copy);
+}
+/** Says where in the host's own catalog the mistake is. */
+function at(place, read) {
+    try {
+        return read();
+    }
+    catch (caught) {
+        return refuse(`${place} > ${whyRefused(caught) ?? unreadable}`);
+    }
+}
+function name(value) {
+    const read = text(value);
+    if (/\p{Surrogate}/u.test(read))
+        refuse('A name holds half of a surrogate pair.');
+    return read;
+}
+function componentsOf(catalog) {
+    const components = made.get(catalog);
+    if (!components)
+        throw new SetupError('Use a catalog made by readCatalog.');
+    return components;
+}
+/** The unit a listed section declares, or undefined if it declares none. */
+function unitOf(catalog, section) {
+    const components = componentsOf(catalog);
+    try {
+        const { component, binding } = only(members(section), 'component', 'binding');
+        if (typeof component === 'string' && typeof binding === 'string' &&
+            Object.hasOwn(components, component) && Object.hasOwn(components[component], binding))
+            return components[component][binding].unit;
+    }
+    catch { /* the same mistake, reported below */ }
+    throw new SetupError('The section is not one of the catalog.');
+}
+return {readCatalog, componentsOf, unitOf};
+})();
+const library_figure = (() => {
+const { unitOf } = library_catalog;
+const { list, member, members, object, only, refuse, text } = library_data;
+const absent = ['missing', 'not-applicable', 'not-yet-known', 'inconclusive', 'unavailable'];
+const outdated = ['stale', 'challenged', 'superseded', 'withdrawn'];
+/** Check one figure's shape and unit. The catalog and the section are the host's own, so a mistake there throws `SetupError`. */
+function checkFigure(value, catalog, section) {
+    const unit = unitOf(catalog, section);
+    let figure;
+    try {
+        figure = read(value);
+    }
+    catch { // whatever went wrong while reading, the figure is not shown (UI-R124)
+        return { figure: null, problem: 'malformed-result' };
+    }
+    if (!figure)
+        return { figure: null, problem: 'unknown-state' };
+    if (figure.state === 'value' && figure.quantity?.unit !== unit)
+        return { figure: null, problem: 'unit-mismatch' };
+    return { figure, problem: null };
+}
+/** Null for an unknown state. Throws for any other fault. */
+function read(value) {
+    const from = object(value), state = member(from, 'state');
+    if (state === undefined)
+        refuse('A figure needs a state.');
+    if (state === 'withheld')
+        return Object.freeze({ state, ...given({ label: member(from, 'label'), reason: member(from, 'reason') }) });
+    if (state === 'value') {
+        const rest = only(members(from, 'state'), 'text', 'quantity', 'basis', 'standing', 'provenance');
+        if (Object.hasOwn(rest, 'text') === Object.hasOwn(rest, 'quantity'))
+            refuse('A value has either text or a quantity.');
+        const shown = Object.hasOwn(rest, 'text') ? { text: text(rest.text) } : { quantity: quantity(rest.quantity) };
+        return Object.freeze({ state, ...shown, basis: text(rest.basis), standing: standing(rest.standing), provenance: provenance(rest.provenance) });
+    }
+    if (!absent.includes(state))
+        return null;
+    const { reason, label, provenance: origin } = only(members(from, 'state'), 'reason', 'label', 'provenance');
+    return Object.freeze({ state: state, ...given({ label }), reason: text(reason),
+        ...(origin === undefined ? {} : { provenance: provenance(origin) }) });
+}
+/** The optional texts that were supplied. One that was left out stays left out (UI-R115). */
+function given(texts) {
+    const kept = {};
+    for (const name in texts)
+        if (texts[name] !== undefined)
+            kept[name] = text(texts[name]);
+    return kept;
+}
+function quantity(value) {
+    const { amount, unit } = only(members(value), 'amount', 'unit');
+    if (typeof amount !== 'string' || !/^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/.test(amount))
+        refuse('An amount is a decimal number written as text.');
+    return Object.freeze({ amount, unit: text(unit) });
+}
+function standing(value) {
+    if (value === 'current' || value === 'not-recorded')
+        return value;
+    const { state, reason } = only(members(value), 'state', 'reason');
+    if (!outdated.includes(state))
+        refuse('Unknown standing.');
+    return Object.freeze({ state: state, reason: text(reason) });
+}
+function provenance(value) {
+    const from = members(value), shared = ['kind', 'at', 'evidenceThrough', 'limits', 'references'];
+    const rest = () => ({ at: text(from.at), ...given({ evidenceThrough: from.evidenceThrough }), limits: Object.freeze(list(from.limits).map(text)),
+        ...(from.references === undefined ? {} : { references: Object.freeze(list(from.references).map(reference)) }) });
+    if (from.kind === 'calculated') {
+        only(from, 'method', 'version', ...shared);
+        return Object.freeze({ kind: from.kind, method: text(from.method), version: text(from.version), ...rest() });
+    }
+    if (from.kind !== 'reported')
+        refuse('Unknown origin.');
+    only(from, 'source', ...shared);
+    return Object.freeze({ kind: from.kind, source: text(from.source), ...rest() });
+}
+function reference(value) {
+    const { id, label, digest } = only(members(value), 'id', 'label', 'digest');
+    if (digest !== undefined && (typeof digest !== 'string' || !/^sha256:[0-9a-f]{64}$/.test(digest)))
+        refuse('A digest is sha256: and 64 hexadecimal digits.');
+    return Object.freeze({ id: text(id), ...given({ label }), ...(digest === undefined ? {} : { digest }) });
+}
+return {checkFigure};
+})();
+const library_layout = (() => {
+const { componentsOf } = library_catalog;
+const { SetupError } = library_errors;
+const { isOne, readJson } = library_json;
+const maximumSections = 12;
+function hasOnly(value, ...names) {
+    return value.members.size === names.length && names.every(name => value.members.has(name));
+}
+/**
+ * Accept only sections the host has listed, in the order given, and say why anything else was refused.
+ * The problem never repeats the refused value, because a layout can come from outside the host.
+ */
+function checkLayoutText(text, catalog, required) {
+    const components = componentsOf(catalog);
+    if (typeof required !== 'function')
+        throw new SetupError('The required rule must be a function.');
+    const refuse = (problem) => ({ layout: null, problem });
+    const value = readJson(text);
+    if (value?.kind !== 'object' || value.repeated)
+        return refuse({ reason: 'malformed-layout' });
+    const version = value.members.get('version');
+    if (!version)
+        return refuse({ reason: 'malformed-layout' });
+    // Another version can have other members, so read the version before them.
+    if (version.kind !== 'number' || !isOne(version.written))
+        return refuse({ reason: 'unsupported-version' });
+    const proposed = value.members.get('sections');
+    if (!hasOnly(value, 'version', 'sections') || proposed?.kind !== 'list')
+        return refuse({ reason: 'malformed-layout' });
+    if (proposed.items.length === 0)
+        return refuse({ reason: 'no-sections' });
+    if (proposed.items.length > maximumSections)
+        return refuse({ reason: 'too-many-sections' });
+    const sections = [];
+    const seen = new Set();
+    for (const [index, section] of proposed.items.entries()) {
+        if (section.kind !== 'object' || section.repeated || !hasOnly(section, 'component', 'binding'))
+            return refuse({ reason: 'malformed-section', index });
+        const component = section.members.get('component'), binding = section.members.get('binding');
+        if (component.kind !== 'text' || binding.kind !== 'text')
+            return refuse({ reason: 'malformed-section', index });
+        if (!Object.hasOwn(components, component.value))
+            return refuse({ reason: 'unknown-component', index });
+        if (!Object.hasOwn(components[component.value], binding.value))
+            return refuse({ reason: 'unknown-binding', index });
+        if (seen.has(binding.value))
+            return refuse({ reason: 'repeated-binding', index });
+        seen.add(binding.value);
+        sections.push(Object.freeze({ component: component.value, binding: binding.value }));
+    }
+    return sections.some(section => {
+        const answer = required(section);
+        if (typeof answer !== 'boolean')
+            throw new SetupError('The required rule must return true or false.');
+        return answer;
+    }) ? { layout: Object.freeze({ version: 1, sections: Object.freeze(sections) }), problem: null }
+        : refuse({ reason: 'required-section-missing' });
+}
+return {checkLayoutText};
+})();
+const library_index = (() => {
+const { readCatalog } = library_catalog;
+const { SetupError } = library_errors;
+const { checkFigure } = library_figure;
+const { checkLayoutText } = library_layout;
+return { readCatalog ,  SetupError ,  checkFigure ,  checkLayoutText };
+})();
+const samples_data = (() => {
+// Fictional data. A real host reads this on its server, for this reader only.
+const origin = { standing: 'current', provenance: { kind: 'calculated', method: 'order-desk', version: '3', at: '2026-01-12', limits: [] } };
+const count = (amount, basis, unit = 'order') => ({ state: 'value', quantity: { amount, unit }, basis, ...origin });
+const feed = { fillRateUnit: 'percent' };
+const data = {
+    'late-orders': () => count('7', 'Due before today and not shipped'),
+    'back-orders': () => ({ ...count('0', 'Waiting for stock'), standing: { state: 'stale', reason: 'stock was recounted later' } }),
+    'fill-rate': () => feed.fillRateUnit === 'percent' ? count('93.50', 'Last 7 days', 'percent') : count('0.935', 'Last 7 days', 'ratio'),
+    'return-rate': () => ({ state: 'missing', reason: 'Monday’s returns file has not arrived.' }),
+    'margin': () => ({ state: 'withheld', reason: 'Managers only.' }),
+    'carrier-feed': () => ({ state: 'value', text: 'Delayed', basis: 'Last update 42 minutes ago', ...origin, standing: 'not-recorded' }),
+    'shipped-by-day': () => [['Mon', '118'], ['Tue', '131'], ['Wed', null], ['Thu', '96'], ['Fri', '142']].map(([label, amount]) => ({ label, figure: amount ? count(amount, 'Shipped') : { state: 'missing', reason: 'No file for this day.' } })),
+    'orders-at-risk': () => ({ columns: ['Order', 'Due', 'Waiting for'], rows: [['A-1042', 'Yesterday', 'Carrier'], ['A-1057', 'Today', 'Payment']] }),
+    'next-steps': () => ({ items: ['Call the carrier about A-1042', 'Confirm payment for A-1057'] }),
+    'order-history': () => ({ events: [{ when: 'Fri 09:10', what: 'Order placed' }, { when: 'Sat 14:30', what: 'Packed' }, { when: 'Mon 08:05', what: 'Carrier missed the pickup' }] }),
+    'shift-note': () => ({ text: 'Dock 2 is closed until noon. Use dock 3 for outgoing orders.' }),
+    'count-stock': () => ({ action: 'count-stock', fields: [{ name: 'quantity', label: 'Boxes on shelf B4' }], submit: 'Save count' }),
+    'request-refund': () => ({ action: 'request-refund', text: 'The customer asked for their money back.', submit: 'Request refund' }),
+};
+const source = (binding) => data[binding]();
+const layout = (...sections) => JSON.stringify({ version: 1, sections: sections.map(([component, binding, more]) => ({ component, binding, ...more })) }, null, 2);
+const replies = {
+    'What needs me first?': layout(['metric', 'late-orders'], ['status', 'carrier-feed'], ['table', 'orders-at-risk'], ['list', 'next-steps'], ['panel', 'request-refund']),
+    'How was our week?': layout(['metric', 'fill-rate'], ['metric', 'return-rate'], ['metric', 'back-orders'], ['metric', 'margin'], ['chart', 'shipped-by-day']),
+    'Hand over the shift': layout(['note', 'shift-note'], ['metric', 'late-orders'], ['timeline', 'order-history'], ['form', 'count-stock']),
+    'Invents a section': layout(['metric', 'late-orders'], ['script', 'late-orders']),
+    'Writes its own figure': layout(['metric', 'fill-rate', { text: '99%' }]),
+    'Names a section twice': '{\n  "version": 1,\n  "sections": [\n    { "component": "script", "component": "metric", "binding": "late-orders" }\n  ]\n}',
+    'Comes from a newer format': '{ "version": 2, "sections": [], "theme": "dark" }',
+};
+return {feed, data, source, replies};
+})();
+const samples_desk = (() => {
+const { checkFigure, checkLayoutText, readCatalog } = library_index;
+const { source } = samples_data;
+// 1. What a screen may contain. The model is given these names and nothing else.
+const definition = {
+    version: 1, revision: '2026-01',
+    components: {
+        metric: { 'late-orders': { unit: 'order' }, 'back-orders': { unit: 'order' }, 'fill-rate': { unit: 'percent' },
+            'return-rate': { unit: 'percent' }, 'margin': { unit: 'percent' } },
+        status: { 'carrier-feed': {} },
+        chart: { 'shipped-by-day': { unit: 'order' } },
+        table: { 'orders-at-risk': {} },
+        list: { 'next-steps': {} },
+        timeline: { 'order-history': {} },
+        note: { 'shift-note': {} },
+        form: { 'count-stock': {} },
+        panel: { 'request-refund': {} },
+    },
+};
+const catalog = readCatalog(definition);
+const titles = {
+    'late-orders': 'Late orders', 'back-orders': 'Back orders', 'fill-rate': 'Fill rate', 'return-rate': 'Return rate',
+    'margin': 'Margin', 'carrier-feed': 'Carrier feed', 'shipped-by-day': 'Orders shipped by day', 'orders-at-risk': 'Orders at risk',
+    'next-steps': 'Next steps', 'order-history': 'Order A-1042', 'shift-note': 'Note from the night shift',
+    'count-stock': 'Count stock', 'request-refund': 'Refund for A-1042',
+};
+const absent = { 'missing': 'Missing', 'not-applicable': 'Not applicable', 'not-yet-known': 'Not yet known',
+    'inconclusive': 'Inconclusive', 'withheld': 'Withheld', 'unavailable': 'Unavailable' };
+const outdated = { stale: 'Out of date', challenged: 'Challenged', superseded: 'Superseded', withdrawn: 'Withdrawn' };
+const units = {
+    order: amount => `${amount} ${amount === '1' ? 'order' : 'orders'}`, percent: amount => `${amount}%`,
+};
+const words = (standing) => standing === 'current' ? '' : standing === 'not-recorded' ? 'The source does not say whether this is current'
+    : `${outdated[standing.state]}: ${standing.reason}`;
+function card(section, supplied, report) {
+    const title = titles[section.binding], answer = checkFigure(supplied, catalog, section), { figure } = answer;
+    report(section.binding, answer);
+    if (!figure)
+        return { title, shown: 'Unavailable', standing: '', note: 'This figure could not be checked.', amount: null };
+    if (figure.state !== 'value')
+        return { title, shown: figure.label ?? absent[figure.state], standing: '', note: figure.reason ?? '', amount: null };
+    const { quantity, text, basis, standing } = figure;
+    return { title, shown: quantity ? units[quantity.unit](quantity.amount) : text, standing: words(standing), note: basis, amount: quantity ? Number(quantity.amount) : null };
+}
+function content(section, report) {
+    const kind = section.component, supplied = source(section.binding), title = titles[section.binding];
+    if (kind === 'metric' || kind === 'status')
+        return { kind, ...card(section, supplied, report) };
+    if (kind === 'chart') {
+        const days = supplied.map(day => ({ label: day.label, ...card(section, day.figure, report) }));
+        const most = Math.max(...days.map(day => day.amount ?? 0), 1);
+        return { kind, title, bars: days.map(day => ({ label: day.label, shown: day.shown, standing: day.standing, size: day.amount === null ? null : day.amount / most })) };
+    }
+    return { kind, title, ...supplied };
+}
+// 4. A refused reply gives the usual screen. A section that fails leaves the others standing.
+const usual = [{ component: 'metric', binding: 'late-orders' }, { component: 'table', binding: 'orders-at-risk' }];
+function screen(reply, report = () => { }) {
+    const checked = checkLayoutText(reply, catalog, section => section.component === 'metric');
+    return { checked, contents: (checked.layout?.sections ?? usual).map(section => {
+            try {
+                return content(section, report);
+            }
+            catch {
+                return { kind: 'failed', title: titles[section.binding] };
+            }
+        }) };
+}
+// 5. The server decides every request. What the screen shows has no say in it.
+function act(user, action, values) {
+    if (!user.may.includes(action))
+        return 'You don’t have permission to do that. Nothing was changed.';
+    if (action === 'request-refund')
+        return 'Refund for A-1042 sent for approval.';
+    if (action === 'count-stock')
+        return /^\d{1,6}$/.test(values.quantity ?? '') ? `Count of ${values.quantity} saved.` : 'Enter the count as a whole number.';
+    return 'Unknown request. Nothing was changed.';
+}
+return {definition, screen, act};
+})();
+const samples_web = (() => {
+const { screen } = samples_desk;
+function el(name, props, ...children) {
+    const node = Object.assign(document.createElement(name), props);
+    node.append(...children);
+    return node;
+}
+const box = (kind, title, ...children) => el('section', { className: kind }, el('h2', {}, title), ...children);
+const ask = (action) => (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = Object.fromEntries([...form.querySelectorAll('input')].map(input => [input.name, input.value]));
+    form.dispatchEvent(new CustomEvent('ask', { bubbles: true, detail: { action, values } }));
+};
+const figure = (c) => box(c.kind, c.title, el('strong', {}, c.shown), ...c.standing ? [el('em', {}, c.standing)] : [], el('p', {}, c.note));
+const draw = {
+    metric: figure,
+    status: figure,
+    chart: c => box('chart', c.title, el('ul', {}, ...c.bars.map(bar => {
+        const mark = el('i', {});
+        mark.style.width = `${(bar.size ?? 0) * 100}%`;
+        return el('li', {}, el('span', {}, bar.label), el('div', {}, mark, el('b', {}, bar.shown, bar.standing && ` (${bar.standing})`)));
+    }))),
+    table: c => box('table', c.title, el('table', {}, el('thead', {}, el('tr', {}, ...c.columns.map(name => el('th', { scope: 'col' }, name)))), el('tbody', {}, ...c.rows.map(row => el('tr', {}, ...row.map(cell => el('td', {}, cell))))))),
+    list: c => box('list', c.title, el('ul', {}, ...c.items.map(item => el('li', {}, item)))),
+    timeline: c => box('timeline', c.title, el('ol', {}, ...c.events.map(event => el('li', {}, el('span', {}, event.when), ' ', event.what)))),
+    note: c => box('note', c.title, el('p', {}, c.text)),
+    form: c => box('form', c.title, el('form', { onsubmit: ask(c.action) }, ...c.fields.map(field => el('label', {}, field.label, el('input', { name: field.name, inputMode: 'numeric' }))), el('button', {}, c.submit))),
+    panel: c => box('panel', c.title, el('p', {}, c.text), el('form', { onsubmit: ask(c.action) }, el('button', {}, c.submit))),
+    failed: c => el('p', { role: 'alert' }, `${c.title} could not be shown.`),
+};
+class OrderDesk extends HTMLElement {
+    set reply(text) {
+        const figures = [];
+        const { contents, checked: layout } = screen(text, (binding, answer) => figures.push({ binding, answer }));
+        this.dispatchEvent(new CustomEvent('checked', { detail: { layout, figures } }));
+        this.replaceChildren(...contents.map(item => draw[item.kind](item)));
+    }
+}
+customElements.define('order-desk', OrderDesk);
+return {OrderDesk};
+})();
+const samples_page = (() => {
+
+const { act } = samples_desk;
+const { feed, replies } = samples_data;
+const $ = (id) => document.getElementById(id);
+const desk = document.querySelector('order-desk'), reply = $('reply');
+const allowed = $('allowed'), ratio = $('ratio');
+desk.addEventListener('checked', event => {
+    const { layout, figures } = event.detail, { problem } = layout;
+    $('verdict').dataset.state = problem ? 'refused' : 'accepted';
+    $('verdict').textContent = problem ? `Refused: ${problem.reason}${'index' in problem ? ` at section ${problem.index + 1}` : ''}. Your usual screen is shown instead.`
+        : 'Accepted. The screen follows the proposal.';
+    $('layout').textContent = JSON.stringify(layout, null, 2);
+    const refused = figures.filter(({ answer }) => answer.problem).map(({ binding }) => binding);
+    $('count').textContent = `${figures.length} ${figures.length === 1 ? 'figure' : 'figures'} checked. Refused: ${refused.join(', ') || 'none'}.`;
+    $('figures').textContent = figures.map(({ binding, answer }) => `// ${binding}\n${JSON.stringify(answer, null, 2)}`).join('\n\n');
+    $('answer').textContent = '';
+});
+const show = () => { desk.reply = reply.value; };
+const press = (pressed) => { for (const button of document.querySelectorAll('.pick button'))
+    button.setAttribute('aria-pressed', String(button === pressed)); };
+for (const [index, name] of Object.keys(replies).entries()) {
+    const button = Object.assign(document.createElement('button'), { textContent: name, type: 'button' });
+    button.onclick = () => { reply.value = replies[name]; press(button); show(); };
+    $(index < 3 ? 'good' : 'bad').append(button);
+}
+reply.oninput = () => { press(); show(); };
+ratio.onchange = () => { feed.fillRateUnit = ratio.checked ? 'ratio' : 'percent'; show(); };
+desk.addEventListener('ask', event => {
+    const { action, values } = event.detail;
+    $('answer').textContent = `Server: ${act({ may: allowed.checked ? ['request-refund', 'count-stock'] : [] }, action, values)}`;
+});
+document.querySelector('#good button').click();
+return {};
+})();
+</script></body></html>

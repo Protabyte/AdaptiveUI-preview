@@ -1,0 +1,112 @@
+{
+  "library": "Protabyte.AdaptiveUI",
+  "contractVersion": "0.2-draft",
+  "status": "proposed, not independently reviewed",
+  "rule": "A suite is acceptable only if each wrong implementation below fails at least every case listed against it.",
+  "controls": [
+    {
+      "id": "UI-NC-01",
+      "wrongImplementation": "Accepts every object as a layout",
+      "mustFail": [
+        "UI-01",
+        "UI-02",
+        "UI-04",
+        "UI-09"
+      ],
+      "why": "Trivial control. Expected answers there are refusals."
+    },
+    {
+      "id": "UI-NC-02",
+      "wrongImplementation": "Refuses every layout as malformed-layout",
+      "mustFail": [
+        "UI-08",
+        "UI-31",
+        "UI-03",
+        "UI-110"
+      ],
+      "why": "Trivial control. Shows that positive cases exist."
+    },
+    {
+      "id": "UI-NC-03",
+      "wrongImplementation": "Checks members before the version",
+      "mustFail": [
+        "UI-04"
+      ],
+      "why": "The newer layout has an unfamiliar member, so it answers malformed-layout."
+    },
+    {
+      "id": "UI-NC-04",
+      "wrongImplementation": "Drops unknown sections and accepts the rest",
+      "mustFail": [
+        "UI-01"
+      ],
+      "why": "The remaining metric is valid and required, so it accepts."
+    },
+    {
+      "id": "UI-NC-05",
+      "wrongImplementation": "Looks a component up as a plain object property",
+      "mustFail": [
+        "UI-19"
+      ],
+      "why": "An inherited name is found, giving unknown-binding or an error."
+    },
+    {
+      "id": "UI-NC-06",
+      "wrongImplementation": "Includes the refused value in the answer",
+      "mustFail": [
+        "UI-01",
+        "UI-21"
+      ],
+      "why": "Comparison is exact, so the extra member fails."
+    },
+    {
+      "id": "UI-NC-07",
+      "wrongImplementation": "Judges the required rule before checking sections",
+      "mustFail": [
+        "UI-26"
+      ],
+      "why": "No required section is present, so it answers required-section-missing."
+    },
+    {
+      "id": "UI-NC-08",
+      "wrongImplementation": "Lowercases or Unicode-normalizes names before comparing",
+      "mustFail": [
+        "UI-22"
+      ],
+      "why": "Metric would match metric. A normalizing variant also fails UI-23."
+    },
+    {
+      "id": "UI-NC-09",
+      "wrongImplementation": "Binds member names ignoring case",
+      "mustFail": [
+        "UI-28"
+      ],
+      "why": "A common server default accepts the layout."
+    },
+    {
+      "id": "UI-NC-10",
+      "wrongImplementation": "Keeps the last of two repeated members",
+      "mustFail": [
+        "UI-29",
+        "UI-30"
+      ],
+      "why": "Both inputs become acceptable."
+    },
+    {
+      "id": "UI-NC-11",
+      "wrongImplementation": "Refuses 12 or more sections",
+      "mustFail": [
+        "UI-03"
+      ],
+      "why": "Lower boundary of the limit."
+    },
+    {
+      "id": "UI-NC-12",
+      "wrongImplementation": "Allows 13 sections",
+      "mustFail": [
+        "UI-09"
+      ],
+      "why": "Upper boundary of the limit."
+    }
+  ]
+}

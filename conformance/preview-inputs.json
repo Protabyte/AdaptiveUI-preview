@@ -1,0 +1,973 @@
+{
+  "purpose": "The inputs alone. The expected answers were derived again from these and the contract by a separate reader.",
+  "inputs": [
+    {
+      "id": "UI-01",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            },
+            {
+              "component": "script",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-02",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            },
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-03",
+      "input": {
+        "operation": "check",
+        "catalog": "wide",
+        "required": {
+          "anyComponent": [
+            "metric"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "m01"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-09",
+      "input": {
+        "operation": "check",
+        "catalog": "wide",
+        "required": {
+          "anyComponent": [
+            "metric"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "m01"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            },
+            {
+              "component": "metric",
+              "binding": "m13"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-04",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 2,
+          "groups": []
+        }
+      }
+    },
+    {
+      "id": "UI-05",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            },
+            {
+              "component": "evidence",
+              "binding": "count-records"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-08",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "chart",
+              "binding": "stock-trend"
+            },
+            {
+              "component": "evidence",
+              "binding": "count-records"
+            },
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-10",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": []
+        }
+      }
+    },
+    {
+      "id": "UI-11",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": "version 1"
+      }
+    },
+    {
+      "id": "UI-12",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-13",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ],
+          "heading": "Stock"
+        }
+      }
+    },
+    {
+      "id": "UI-14",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": {
+            "0": {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-15",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": "1",
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-16",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layoutText": "{\"version\":1.0,\"sections\":[{\"component\":\"metric\",\"binding\":\"stock-on-hand\"}]}"
+      }
+    },
+    {
+      "id": "UI-32",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 0,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-33",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": [
+          {
+            "component": "metric",
+            "binding": "stock-on-hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UI-17",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            },
+            null
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-18",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand",
+              "amount": "1200"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-94",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand",
+              "action": "delete"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-19",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "toString",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-20",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "__proto__",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-21",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-trend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-22",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "Metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-23",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "café-stock"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-24",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "nope"
+            },
+            {
+              "component": "script",
+              "binding": "nope"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-25",
+      "input": {
+        "operation": "check",
+        "catalog": "shared-binding",
+        "required": {
+          "anyComponent": [
+            "chart",
+            "table"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "chart",
+              "binding": "stock-trend"
+            },
+            {
+              "component": "table",
+              "binding": "stock-trend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-26",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "note",
+              "binding": "supplier-note"
+            },
+            {
+              "component": "script",
+              "binding": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-27",
+      "input": {
+        "operation": "check",
+        "catalog": "wide",
+        "required": {
+          "anyComponent": [
+            "metric"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "nope",
+              "binding": "nope"
+            },
+            {
+              "component": "metric",
+              "binding": "m02"
+            },
+            {
+              "component": "metric",
+              "binding": "m03"
+            },
+            {
+              "component": "metric",
+              "binding": "m04"
+            },
+            {
+              "component": "metric",
+              "binding": "m05"
+            },
+            {
+              "component": "metric",
+              "binding": "m06"
+            },
+            {
+              "component": "metric",
+              "binding": "m07"
+            },
+            {
+              "component": "metric",
+              "binding": "m08"
+            },
+            {
+              "component": "metric",
+              "binding": "m09"
+            },
+            {
+              "component": "metric",
+              "binding": "m10"
+            },
+            {
+              "component": "metric",
+              "binding": "m11"
+            },
+            {
+              "component": "metric",
+              "binding": "m12"
+            },
+            {
+              "component": "metric",
+              "binding": "m13"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-28",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "Version": 1,
+          "Sections": [
+            {
+              "Component": "metric",
+              "Binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-29",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layoutText": "{\"version\":1,\"sections\":[],\"sections\":[{\"component\":\"metric\",\"binding\":\"stock-on-hand\"}]}"
+      }
+    },
+    {
+      "id": "UI-30",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layoutText": "{\"version\":1,\"sections\":[{\"component\":\"script\",\"component\":\"metric\",\"binding\":\"stock-on-hand\"}]}"
+      }
+    },
+    {
+      "id": "UI-31",
+      "input": {
+        "operation": "check",
+        "catalog": "inventory",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "table",
+            "chart"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "stock-on-hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-110",
+      "input": {
+        "operation": "check",
+        "catalog": "todo",
+        "required": {
+          "anyComponent": [
+            "list"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "list",
+              "binding": "open-tasks"
+            },
+            {
+              "component": "recommendation",
+              "binding": "next-priority"
+            },
+            {
+              "component": "metric",
+              "binding": "completion-rate"
+            },
+            {
+              "component": "history",
+              "binding": "task-events"
+            },
+            {
+              "component": "evidence",
+              "binding": "task-sources"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-111",
+      "input": {
+        "operation": "check",
+        "catalog": "membership",
+        "required": {
+          "anyComponent": [
+            "metric",
+            "chart",
+            "table"
+          ]
+        },
+        "layout": {
+          "version": 1,
+          "sections": [
+            {
+              "component": "metric",
+              "binding": "renewal-rate"
+            },
+            {
+              "component": "chart",
+              "binding": "renewal-trend"
+            },
+            {
+              "component": "table",
+              "binding": "renewals-due"
+            },
+            {
+              "component": "evidence",
+              "binding": "import-records"
+            },
+            {
+              "component": "question",
+              "binding": "follow-up"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-65",
+      "input": {
+        "operation": "show-quantity",
+        "declaredUnit": "percent",
+        "quantity": {
+          "amount": "2",
+          "unit": "percentage-point"
+        }
+      }
+    },
+    {
+      "id": "UI-66",
+      "input": {
+        "operation": "show-quantity",
+        "declaredUnit": "percent",
+        "quantity": {
+          "amount": "6.50",
+          "unit": "percent"
+        }
+      }
+    },
+    {
+      "id": "UI-67",
+      "input": {
+        "operation": "show-quantity",
+        "declaredUnit": "percent",
+        "quantity": {
+          "amount": "0.06",
+          "unit": "ratio"
+        }
+      }
+    }
+  ]
+}
