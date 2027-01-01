@@ -1,5 +1,6 @@
 AdaptiveUI
 Copyright 2026 Protabyte, LLC
 
-The layout validator was adapted from code in an existing Protabyte application.
-That code is included in this preview under the Apache License, Version 2.0.
+The layout validator was adapted from code in an existing application of
+Protabyte, LLC. The states and the shape of a figure follow a type in the
+same application.

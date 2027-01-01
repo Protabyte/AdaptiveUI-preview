@@ -6,8 +6,8 @@ You list the sections your application can show. A model proposes which of them 
 
 - **Refuses, never repairs.** An invented section, an extra property or a repeated name refuses the whole layout. You show your usual screen.
 - **Safe to log and pass on.** A refusal is a reason code and a position. It never repeats what the model wrote.
-- **Missing is not zero.** A figure is a value or one of six states, such as `missing` or `withheld`, with its reason.
-- **Small.** Three functions in TypeScript, about 3 KB compressed. No dependencies, no network, no model calls. Works with React, web components, a server or a terminal.
+- **Missing is not zero.** A figure is a value or one of six states, such as `missing` or `withheld`. All but `withheld` must give a reason.
+- **Small.** Three functions in TypeScript, about 3 KB when minified and compressed. No dependencies, no network, no model calls. Works with React, web components, a server or a terminal.
 
 > **Developer preview.** The contract may change. Not for production use. See [limitations](#limitations).
 
@@ -19,7 +19,7 @@ git clone https://github.com/Protabyte/AdaptiveUI-preview.git
 
 **In a browser:** open `examples/order-desk.html` from that folder. It needs no server and no install. Pick a question, edit the proposal, break it, and see what your code would receive.
 
-**In a terminal:** you need Node.js 22.18 or later. So far it was tested with version 26 only.
+**In a terminal:** you need Node.js 22.18 or later. So far it was tested with versions 24 and 26, on macOS only.
 
 ```bash
 cd AdaptiveUI-preview
@@ -27,9 +27,15 @@ npm install
 npm run example
 ```
 
-## Quickstart
+`npm install` fetches TypeScript, React and their types for the examples and tests. The library itself needs none of them.
 
-The package is not on npm yet. Build it in the folder you cloned:
+## Install
+
+```bash
+npm install @protabyte/adaptive-ui@preview
+```
+
+If npm does not find it, this version is not published there yet. Build the same package in the folder you cloned:
 
 ```bash
 npm install
@@ -41,6 +47,8 @@ Then install it in your own project, here one next to that folder:
 ```bash
 npm install ../AdaptiveUI-preview/protabyte-adaptive-ui-0.1.0-preview.1.tgz
 ```
+
+## Quickstart
 
 ```ts
 import { checkFigure, checkLayoutText, readCatalog } from '@protabyte/adaptive-ui';
@@ -121,6 +129,17 @@ checkFigure(value: unknown, catalog: Catalog, section: Section):
 
 The full rules are in [docs/CONTRACT.md](docs/CONTRACT.md).
 
+### The catalog
+
+| Member | Meaning |
+|---|---|
+| `version` | The format of the catalog. Always 1 |
+| `revision` | Your own name for this state of the list. If you save a layout, save the revision with it, and check the layout again before you use it |
+| `components` | The kinds of section you can draw. Each lists its **bindings**, the names of the content that may fill it |
+| `unit` | Optional, for each binding. A value must then be a number in exactly this unit. Without it, a value is text |
+
+All names and units are yours. The library compares them exactly and gives them no meaning.
+
 ### When a layout is refused
 
 | `problem.reason` | What happened |
@@ -135,6 +154,8 @@ The full rules are in [docs/CONTRACT.md](docs/CONTRACT.md).
 
 The four section problems also have `index`, counted from zero.
 
+**Show your usual screen and log the problem.** Don't repair the proposal or draw the part that was fine. Treat a reason you don't know as a refusal too, because a later version may add some. Part 4 of [desk.ts](examples/desk.ts) shows the usual screen.
+
 ### When a figure is refused
 
 | `problem` | What happened |
@@ -142,6 +163,8 @@ The four section problems also have `index`, counted from zero.
 | `unit-mismatch` | Another unit than the catalog declares. Nothing is converted |
 | `unknown-state` | A state this version does not know |
 | `malformed-result` | A missing, extra or blank member, or data that is not plain |
+
+Show it as unavailable. The other figures on the screen are not affected.
 
 ### A figure
 
@@ -154,9 +177,26 @@ The four section problems also have `index`, counted from zero.
 { state: 'missing', reason: 'The file for Monday has not arrived.' }
 ```
 
-- **Amounts are text**, so `93.50` stays `93.50`.
-- **States without a value:** `missing`, `not-applicable`, `not-yet-known`, `inconclusive`, `unavailable`, `withheld`.
-- **`standing`** says whether the figure still holds: `current`, `not-recorded`, or `stale`, `challenged`, `superseded` or `withdrawn` with a reason. Show anything but `current` in words beside the figure.
+**Amounts are text**, so `93.50` stays `93.50`. A real zero is a value. When there is none, your data says why:
+
+| `state` | Use it when |
+|---|---|
+| `missing` | It should exist and was not supplied |
+| `not-applicable` | The question does not apply here |
+| `not-yet-known` | It will be known later |
+| `inconclusive` | It was evaluated, and no answer follows |
+| `unavailable` | It could not be fetched this time |
+| `withheld` | This reader may not see it. The answer keeps only the label and reason you gave, if any |
+
+**`standing`** says how far a value still holds. Show anything but `current` in words beside the figure.
+
+| `standing` | Meaning |
+|---|---|
+| `current` | It holds |
+| `not-recorded` | The source does not say |
+| `stale`, `challenged`, `superseded`, `withdrawn` | It may no longer hold. A reason is required |
+
+The library passes these on. It does not check whether they are right.
 
 ## Examples
 
@@ -200,6 +240,7 @@ Support for JSON Schema differs between model providers. This schema has not bee
 - **Experimental.** The contract may change between previews.
 - It checks names, order, shape and units. **It does not judge whether a layout is useful or a figure is true.**
 - It grants no permission and hides nothing. Don't send a client data its reader may not see.
+- **It is not a security sandbox.** It checks one text and one figure at a time. It does not contain or inspect the code that draws them.
 - The states of a figure are not verdicts. Don't turn a pass or a fail into one of them.
 - It sets no limit on the size of the text. Limit it before the call.
 - Figures must be plain data. A JavaScript `Proxy` is not supported and not detected. Take data from code you don't trust as JSON text, and parse it yourself.
@@ -224,7 +265,7 @@ In the folder you cloned:
 npm run check
 ```
 
-This builds the library, checks the types and runs every test offline. It fails unless each required test ran exactly once and passed, so a skipped or missing test does not go unnoticed.
+This builds the library, checks the types and runs every test offline. It fails unless each required test ran exactly once and passed, so a skipped or missing test is noticed. This rests on the list in `test/required.txt`: a change that takes a test out of the list and out of the run still passes, so look at that file when you compare two versions.
 
 | In the repository | What it is |
 |---|---|
@@ -232,11 +273,16 @@ This builds the library, checks the types and runs every test offline. It fails 
 | `conformance/` | 37 shared cases with their expected answers, and 12 wrong versions of the library that must fail them |
 | `features/` | The same 37 cases, and the demo, as scenarios to read. No tool runs these files. The tests only check that no scenario is missing or left over |
 | `test/` | The tests that run |
+| `CONTRIBUTING.md` | How to report a problem or propose a change, and how this preview is maintained |
 
-Passing them is not a certification, and it does not replace an independent review.
+Passing them is not a certification under any specification, and it does not replace an independent review.
 
-Maintainer: [@dkdewitt](https://github.com/dkdewitt). Please open an issue for feedback or bugs. For a security problem, see [SECURITY.md](SECURITY.md).
+## Help and changes
+
+Found a problem? Open an issue with the smallest made-up example that shows it. For a security problem, see [SECURITY.md](SECURITY.md) and don't open an issue.
+
+What changed between versions is in [CHANGELOG.md](CHANGELOG.md). The maintainer is David DeWitt ([@dkdewitt](https://github.com/dkdewitt)). Support is best effort, for the latest preview only.
 
 ## License
 
-[Apache-2.0](LICENSE). Copyright 2026 Protabyte, LLC. See [NOTICE](NOTICE).
+[Apache-2.0](LICENSE). Copyright 2026 Protabyte, LLC. The layout validator was adapted from code in an existing application of Protabyte, LLC. The states and the shape of a figure follow a type in the same application. See [NOTICE](NOTICE).

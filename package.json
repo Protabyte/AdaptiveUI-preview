@@ -3,8 +3,10 @@
   "version": "0.1.0-preview.1",
   "description": "Checks a screen layout proposed by an AI model, and the figures shown in it, before your application draws anything.",
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "git+https://github.com/Protabyte/AdaptiveUI-preview.git" },
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Protabyte/AdaptiveUI-preview.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -20,6 +22,7 @@
     "examples/react.tsx",
     "examples/schema.ts",
     "examples/web.ts",
+    "CHANGELOG.md",
     "LICENSE",
     "NOTICE",
     "SECURITY.md"
@@ -44,5 +47,14 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "typescript": "5.9.3"
+  },
+  "author": "Protabyte, LLC",
+  "homepage": "https://github.com/Protabyte/AdaptiveUI-preview#readme",
+  "bugs": {
+    "url": "https://github.com/Protabyte/AdaptiveUI-preview/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "preview"
   }
 }
